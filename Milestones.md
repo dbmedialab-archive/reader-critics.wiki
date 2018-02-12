@@ -21,14 +21,14 @@ As a developer I should be able to integrate with the service by a standard AMP 
 
 
 # Milestone 3
-_Due: 15-December-2017 _
+_Due: 15-December-2017_
 Implemented and testet the service on Dagbladet.no - either by a native Labrador (CMS) parser or by AMP. (Using AMP will reveal limitations due to amount of data) and Implemented and testet the service on an external site.
 
 This milestone will be met by us providing the DNI Fund the urls to the first external partner and their implementation of the service by Email.
 
 
 # Milestone 4
-_Due: 15-February 2018 _
+_Due: 15-February 2018_
 Implemented a propper feedbackloop to the users and reporting about changes in the articles for the editorial team 
 
 This milestone will be met by us providing the DNI Fund an email with evidence of the reports
