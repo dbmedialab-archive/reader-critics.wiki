@@ -24,17 +24,13 @@ Implementation of the first external site by AMP or other interface. This milest
 
 This milestone will be met by us providing the DNI Fund the urls to the first external partner and their implementation of the service by Email.
 
-_Milestone 3 - User Stories_
-As an external partner I have my site integrated with the service and fully running
+# Milestone 3
+Due: 15-December-2017 Implemented and testet the service on Dagbladet.no - either by a native Labrador (CMS) parser or by AMP. (Using AMP will reveal limitations due to amount of data) and Implemented and testet the service on an external site.
 
-
+This milestone will be met by us providing the DNI Fund the urls to the first external partner and their implementation of the service by Email.
 
 
 # Milestone 4
-_Due: 30-Nov-2017_
-First international or foreign language site running on the service. Same as above, however this is with an international partner. 
+Due: 15-February 2018 - Implemented a propper feedbackloop to the users and reporting about changes in the articles for the editorial team 
 
-The evidence of this milestone being met will be provided by us sending the DNI Fund an url to the implementation at the first international partner by email.
-
-_Milestone 4 - User Stories_
-As an publisher with a non-norwegian or non-english site I have it integrated and running. 
+This milestone will be met by us providing the DNI Fund an email with evidence of the reports
