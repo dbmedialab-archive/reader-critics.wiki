@@ -174,6 +174,7 @@ gte: 1,
 lte: 3,
 ###userMail
 type: 'string',
+
 pattern 
 /^[a-z0-9!#$%&'*+/=?^_`{|}~-]
 +(?:\.[a-z0-9!#$%&'*+/
@@ -190,6 +191,7 @@ uniqueness
 ### Hosts
 type: 'string',
 minLength: 4,
+
 pattern
 '^([w]{3,3}\\.)?[a-zA-Z0-9-]{1,61}[a-zA-Z0-9]
 (\\.[a-zA-Z]{2,5})?\\.[a-zA-Z]{2,}$'
