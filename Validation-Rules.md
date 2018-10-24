@@ -3,7 +3,7 @@
 ### Articles
 * Search (input)
 ### validation on the front end:
-No need to validate this input because nothing writes to the database, input is escaped  by React DOM.
+_No need to validate this input because nothing writes to the database, input is escaped  by React DOM._
 1. src/admin/components/articles/ArticleFilter:
 * onFilrerChange()
 2. src/admin/components/articles/ArticleGriddle: 
@@ -25,12 +25,12 @@ No need to validate this input because nothing writes to the database, input is 
 
 ### Users
 * Name(input), Password(input), Email(input), Role
-1. Type of name, password and email is string.
-2. Min Lenght  of the name, password and email is 4 chars.
-3. Name, email, password, role is requared.
-4. Email is unique.
+_1. Type of name, password and email is string._
+_2. Min Lenght  of the name, password and email is 4 chars._
+_3. Name, email, password, role is requared._
+_4. Email is unique._
 ### validation on the front end:
-length >= 4
+_length >= 4_
 1. src/admin/components/user/UserList :
 * onCreate()
 2. src/admin/components/user/UserRow :
@@ -48,8 +48,8 @@ updateInputValue(): 
 6. src/admin/apiAdminCommunication :
 * sendRequest()
 ### validation on the back end:
-name, email. password, role is required
-email is unique, but on the front page we do not show message about error
+_name, email. password, role is required_
+_email is unique, but on the front page we do not show message about error_
 1. src/app/routes/admin/api/adminApiRoutes
 2. src/app/routes/admin/api/userHandler :
 * create()
@@ -65,15 +65,15 @@ email is unique, but on the front page we do not show message about error
 * setPasswordHash()
 
 ### Websites
-Name(input), Hosts(input), Override email (input).
-Type of name, host, email - is string.
-Min Length  of name, host, email is 4 chars.
-Max length  of name is 64 chars.
-EmailOverride is unique.
-EmailOverride is checked by custom pattern, decribed in Validator chapter.
+_Name(input), Hosts(input), Override email (input)._
+_Type of name, host, email - is string._
+_Min Length  of name, host, email is 4 chars._
+_Max length  of name is 64 chars._
+_EmailOverride is unique._
+_EmailOverride is checked by custom pattern, decribed in Validator chapter._
 ### validation on the front end:
-type: string, 
-minLength : 4, maxLength: 64
+_type: string, _
+_minLength : 4, maxLength: 64_
 1. src/admin/components/user/WebsitesList :
 * updateModalWindowData()
 2. src/admin/components/modal/WebsiteModalComponent :
@@ -84,8 +84,8 @@ minLength : 4, maxLength: 64
 * isError():
 * Validator => websiteName
 * Validator => uniqueness
-type: 'string',
-minLength: 4,
+_type: 'string',_
+_minLength: 4,_
 1. src/admin/components/websites/modalParts/WebsiteHosts:
 * onSubmit():
 * checkExistingHosts()
@@ -105,14 +105,13 @@ WebsiteOverrideSettings:
 * createWebsite() => sendRequest()
 * updateWebsite()  => sendRequest()
 ### validation on the back end:
-'hosts',
-'chiefEditors'
-'feedbackEmail', 
-'fallbackFeedbackEmail', 
-'escalationEmail' 
-=> must be an array
-emails are checked with 
-Custom Validator
+_'hosts',_
+_'chiefEditors'_
+_'feedbackEmail', _
+_'fallbackFeedbackEmail', _
+_'escalationEmail' _
+_=> must be an array_
+_emails are checked with Custom Validator_
 1. src/app/routes/admin/api/adminApiRoutes
 2. src/app/routes/admin/api/websitesHandler :
 * create()
@@ -120,5 +119,81 @@ Custom Validator
 4. src/app/services/website/WebsiteServise 
 5. src/app/services/website/common/validateAndUpdate
 * validateAndUpdate()
+## Application
+### Feedback, Enduser
+Type of feedback, enduser name, enduser email is string.
+Length  of feedback, enduser name, enduser email > 0.
+### validation on the front end
+_array [string] _
+_length > 0_
+Feedback
+1. src/front/component/ArticleElement
+* hasData()
+2. src/front/feedback/FeedbackContainer
+* hasData()
+* sendFeedback()
+3. src/front/apiCommunication
+* postData() => sendData()
+_email, name - string, length > 0 _
+Enduser
+1. src/front/feedback/FeedbackContainer
+* isFormValid()
+* postEnduserdata()
+2. src/front/apiCommunication
+* postData() => sendData()
+### validation on the back end 
+_data is object and _
+_data['article'] exists_
+1. src/app/routes/apiRoutes
+2. src/app/routes/api/feedbackHandler
+3. src/app/services/feedback/FeedbackService
+4. src/app/services/feedback/common/validateAndSave
+* validateSchema()
+_data is object and , data['article'] exists_
+_name and email - string_
+1. src/app/routes/apiRoutes
+2. src/app/routes/api/enduserHandler
+3. src/app/services/feedback/FeedbackService
+4. src/app/services/feedback/common/validateAndUpdateEnduser
+*validateSchema()
+*getEndUser()
+
+## Validator
+src/admin/services/Validation
+src/base/validation
+'schema-inspector'
+### userName
+type: 'string',
+pattern: /^[a-zA-Z0-9-.\\/
+_\s\u00C6\u00D8\u00C5\u00E6\
+u00F8\u00E5]{1,50}$/
+not used for User
+###userType
+type: 'string',
+gte: 1,
+lte: 3,
+###userMail
+type: 'string',
+pattern 
+/^[a-z0-9!#$%&'*+/=?^_`{|}~-]
++(?:\.[a-z0-9!#$%&'*+/
+=?^_`{|}~-]+)*@(?:[a-z0-9]
+(?:[a-z0-9-]*[a-z0-9])?\.)
++[a-z0-9](?:[a-z0-9-]*[a-z0-9])?$/i;
+not used for User
+used for override Emails
+###websiteName
+type: 'string',
+minLength: 4,
+maxLength: 64,
+uniqueness
+### Hosts
+type: 'string',
+minLength: 4,
+pattern
+'^([w]{3,3}\\.)?[a-zA-Z0-9-]{1,61}[a-zA-Z0-9]
+(\\.[a-zA-Z]{2,5})?\\.[a-zA-Z]{2,}$'
+not used
+
 
 
