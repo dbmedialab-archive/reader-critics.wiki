@@ -168,11 +168,11 @@ pattern: /^[a-zA-Z0-9-.\\/
 _\s\u00C6\u00D8\u00C5\u00E6\
 u00F8\u00E5]{1,50}$/
 not used for User
-###userType
+### userType
 type: 'string',
 gte: 1,
 lte: 3,
-###userMail
+### userMail
 type: 'string',
 
 pattern 
@@ -183,7 +183,7 @@ pattern
 +[a-z0-9](?:[a-z0-9-]*[a-z0-9])?$/i;
 not used for User
 used for override Emails
-###websiteName
+### websiteName
 type: 'string',
 minLength: 4,
 maxLength: 64,
